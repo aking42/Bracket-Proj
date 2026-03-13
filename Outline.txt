@@ -1,0 +1,19 @@
+Bracket Prediction includes the following components and should be submitted in academic paper format.
+
+Introduction (10%)
+Description of the issue/problem
+Significance of the project
+Background and Literature Review (15%)
+Background of the project context
+Relevant empirical studies
+Be critical when reviewing relevant studies (i.e., not only describe what has been done but also summarize the relevant strengths and shortcomings)
+Strengths of existing studies that can enlighten your project (e.g., data range, preferred method)
+Shortcomings of existing studies that you may avoid or refine
+Method (15%)
+Analytical Procedure
+Data Processing
+Algorithm Selection
+Results (30%)
+Analytical results (e.g., visualization and predictive analytics)
+Result interpretation in the relevant context
+References, including a bibliography of any sources you referenced in the project – APA format 

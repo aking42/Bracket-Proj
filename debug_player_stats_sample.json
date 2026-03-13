@@ -1,0 +1,61 @@
+{
+  "season": 2025,
+  "seasonLabel": "20242025",
+  "teamId": 1,
+  "team": "Abilene Christian",
+  "conference": "WAC",
+  "athleteId": 6045,
+  "athleteSourceId": "4896505",
+  "name": "Leonardo Bettiol",
+  "position": "F",
+  "games": 32,
+  "starts": 31,
+  "minutes": 828,
+  "points": 419,
+  "turnovers": 61,
+  "fouls": 111,
+  "assists": 37,
+  "steals": 33,
+  "blocks": 13,
+  "usage": 26,
+  "offensiveRating": 107.3,
+  "defensiveRating": 103,
+  "netRating": 4.3,
+  "PORPAG": 2.1,
+  "effectiveFieldGoalPct": 52.6,
+  "trueShootingPct": 0.567,
+  "assistsTurnoverRatio": 0.61,
+  "freeThrowRate": 40.9,
+  "offensiveReboundPct": 38.1,
+  "fieldGoals": {
+    "pct": 52.4,
+    "attempted": 313,
+    "made": 164
+  },
+  "twoPointFieldGoals": {
+    "pct": 53.6,
+    "attempted": 304,
+    "made": 163
+  },
+  "threePointFieldGoals": {
+    "pct": 11.1,
+    "attempted": 9,
+    "made": 1
+  },
+  "freeThrows": {
+    "pct": 70.3,
+    "attempted": 128,
+    "made": 90
+  },
+  "rebounds": {
+    "total": 126,
+    "defensive": 78,
+    "offensive": 48
+  },
+  "winShares": {
+    "totalPer40": 0.13,
+    "total": 2.7,
+    "defensive": 1.2,
+    "offensive": 1.5
+  }
+}
