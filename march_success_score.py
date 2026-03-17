@@ -5,12 +5,20 @@ import pandas as pd
 
 
 def zscore(series: pd.Series) -> pd.Series:
-    """Return a z-scored version of a numeric series (0 if constant)."""
-    mean = series.mean()
-    std = series.std(ddof=0)
+    """
+    Return a z-scored version of a numeric series.
+
+    Missing values are filled with the column mean so they contribute 0 after z-scoring.
+    This prevents NaNs from propagating into the composite score when an API field is
+    missing for a team.
+    """
+    s = pd.to_numeric(series, errors="coerce")
+    mean = s.mean(skipna=True)
+    std = s.std(ddof=0, skipna=True)
     if std == 0 or np.isnan(std):
-        return pd.Series(0.0, index=series.index)
-    return (series - mean) / std
+        return pd.Series(0.0, index=s.index)
+    filled = s.fillna(mean)
+    return (filled - mean) / std
 
 
 def load_minutes_weighted_experience(df_teams: pd.DataFrame) -> pd.Series:
@@ -72,7 +80,9 @@ def load_minutes_weighted_experience(df_teams: pd.DataFrame) -> pd.Series:
 
 
 def main() -> None:
-    csv_path = "data26.csv"
+    # Prefer the most recent EvanMiya export if present
+    csv_candidates = ["3.17data.csv", "data26.csv"]
+    csv_path = next((p for p in csv_candidates if os.path.exists(p)), csv_candidates[-1])
     df = pd.read_csv(csv_path)
 
     # Load team-level API stats (turnovers, rebounding, four-factors) from cbbd
@@ -203,15 +213,20 @@ def main() -> None:
     print(table_str)
 
     # Also write full ranking to a text file
-    output_path = "march_success_ranking.txt"
-    with open(output_path, "w", encoding="utf-8") as f:
+    output_txt_path = "march_success_ranking.txt"
+    with open(output_txt_path, "w", encoding="utf-8") as f:
         f.write("Full ranking by March Success Score (all teams):\n\n")
         with pd.option_context("display.max_rows", None, "display.max_columns", None):
             full_table_str = top.to_string(index=False, justify="left", col_space=10)
         f.write(full_table_str)
         f.write("\n")
 
-    print(f"\nWrote full ranking to {output_path}")
+    # And write a pure CSV version for Excel / other tools
+    output_csv_path = "march_success_ranking.csv"
+    top.to_csv(output_csv_path, index=False)
+
+    print(f"\nInput EvanMiya file: {csv_path}")
+    print(f"Wrote full ranking to {output_txt_path} and {output_csv_path}")
 
 
 if __name__ == "__main__":
